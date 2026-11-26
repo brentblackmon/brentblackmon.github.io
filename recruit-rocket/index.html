@@ -54,6 +54,13 @@ a{color:inherit}
 .buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font:700 1rem/1 var(--font);padding:17px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease, filter .15s ease}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-outline{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+.hero-cta{display:flex;flex-wrap:nowrap;gap:12px;margin-top:24px}
+.hero-cta .btn{justify-content:center;text-align:center;line-height:1.2}
+@media (max-width:600px){
+  .hero-cta{gap:8px;margin-top:16px}
+  .hero-cta .btn{flex:1 1 0;min-width:0;padding:13px 10px;font-size:.9rem}
+}
 .price-note{font-size:.95rem;color:var(--on-dark-2)}
 .price-note strong{color:var(--on-dark-1)}
 
@@ -162,7 +169,7 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
 <div class="hero-band">
 <div class="wrap top">
   <div class="brand"><span class="brand-mark">RR</span>Recruit Rocket</div>
-  <a class="small" href="#buy">Launch price $29</a>
+  <a class="small" href="score/?campaign=sales-header" data-score="header">Free Match Score</a>
 </div>
 
 <div class="wrap hero">
@@ -170,6 +177,10 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
     <div class="eyebrow"><span class="red">Shift left</span></div>
     <h1 style="margin-top:16px">Find the job before it's posted. <span class="red">Then land it.</span></h1>
     <p class="lede">Recruit Rocket is your AI headhunter team inside Claude, on your own computer. It spots companies about to hire and names the person to contact, then runs the rest of your search: 10+ functions from your resume and outreach to interview prep and the offer. You review everything. You hit send.</p>
+    <div class="hero-cta">
+      <a class="btn" href="score/?campaign=sales-hero" data-score="hero">Get a free Match Score</a>
+      <a class="btn btn-outline" href="https://blackmon1.gumroad.com/l/recruit-rocket?wanted=true" data-buy="hero">Get Recruit Rocket, $29</a>
+    </div>
     <div class="proof"><div><div style="font-size:4rem;font-weight:800;line-height:1;color:#d81e3e">60+</div><div style="font-weight:700">interviews</div></div><div><div style="font-size:4rem;font-weight:800;line-height:1;color:#d81e3e">Multiple</div><div style="font-weight:700">offers<div style="font-weight:700;font-size:.8em">including Bank of America</div></div></div><div><div style="font-size:4rem;font-weight:800;line-height:1;color:#d81e3e">100+</div><div style="font-weight:700">qualified leads</div></div></div>
     <div class="buy-row">
       <a class="btn" href="https://blackmon1.gumroad.com/l/recruit-rocket?wanted=true" data-buy>Get Recruit Rocket, $29</a>
@@ -370,10 +381,17 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
 (function(){
   var names=["top","middle","bottom"];
   document.addEventListener("click",function(e){
+    var sc=e.target.closest&&e.target.closest("a[data-score]");
+    if(sc){
+      var where=sc.getAttribute("data-score");
+      try{ if(window.goatcounter&&window.goatcounter.count){ window.goatcounter.count({path:"score-click-"+where,title:"Free Match Score click ("+where+")",event:true}); } }catch(err){}
+      return;
+    }
     var a=e.target.closest&&e.target.closest("a[data-buy]");
     if(!a) return;
-    var all=[].slice.call(document.querySelectorAll("a[data-buy]"));
-    var pos=names[all.indexOf(a)]||"other";
+    // A named button reports its own name; the three older buttons keep top, middle, bottom.
+    var all=[].slice.call(document.querySelectorAll("a[data-buy]")).filter(function(x){return !x.getAttribute("data-buy");});
+    var pos=a.getAttribute("data-buy")||names[all.indexOf(a)]||"other";
     try{ if(window.goatcounter&&window.goatcounter.count){ window.goatcounter.count({path:"buy-click-"+pos,title:"Buy click ("+pos+")",event:true}); } }catch(err){}
   },true);
 })();
