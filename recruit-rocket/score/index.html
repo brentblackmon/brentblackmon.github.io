@@ -58,6 +58,12 @@ label.name,.name{font-weight:800;font-size:1.05rem}
 input[type=text],input[type=url],input[type=email],textarea{width:100%;min-width:0;font:400 16px/1.45 var(--font);color:var(--ink);background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 textarea{min-height:120px;resize:vertical}
 input[type=file]{width:100%;min-width:0;font:400 15px/1.4 var(--font);background:var(--cream);border:1px dashed var(--gray-light);border-radius:10px;padding:12px}
+.paste,.more-fields{display:grid;gap:8px;min-width:0}
+.paste[hidden],.more-fields[hidden]{display:none}
+textarea.short{min-height:96px}
+.reveal{justify-self:start;max-width:100%;background:none;border:0;padding:6px 0;margin:0;font:700 1rem/1.35 var(--font);color:var(--red);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reveal:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.reveal[aria-expanded="true"]{display:none}
 .or{font:700 .74rem/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gray-light)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:.98rem}
 .check input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--red)}
@@ -164,7 +170,7 @@ footer{padding-block:28px;font-size:.85rem;color:var(--gray-light);border-top:1p
   <div class="wrap hero">
     <div class="eyebrow"><span class="red">Free Match Score</span></div>
     <h1 style="margin-top:14px">How well does your resume match this job? <span class="red">Find out free.</span></h1>
-    <p class="lede">Add the posting, your resume and your LinkedIn profile. You get a score out of 100, what you clearly have, what is missing, and how many companies near you are showing hiring signals.</p>
+    <p class="lede">Add the job posting and your resume. Adding your LinkedIn profile is optional and sharpens the score. Takes about a minute.</p>
   </div>
 </div>
 
@@ -189,10 +195,17 @@ footer{padding-block:28px;font-size:.85rem;color:var(--gray-light);border-top:1p
       <label class="name" for="resume">Your resume</label>
       <input type="file" id="resume" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
       <span class="hint">PDF or Word (.docx). PDF up to 1 MB. Word up to 500 KB.</span>
+      <div class="paste" id="resume-paste" hidden>
+        <span class="or">or paste your resume text</span>
+        <textarea id="resume-text" class="short" placeholder="Paste your resume text" aria-label="Paste your resume text"></textarea>
+        <span class="hint">Either one counts. Pasted text up to 40,000 characters.</span>
+      </div>
     </div>
 
-    <div class="field">
-      <span class="num">Step 3</span>
+    <div class="field" id="linkedin-field">
+      <button type="button" class="reveal" id="linkedin-open" aria-expanded="false" aria-controls="linkedin-more">Add your LinkedIn profile for a sharper score (optional)</button>
+      <div class="more-fields" id="linkedin-more" hidden>
+      <span class="num">Optional</span>
       <label class="name" for="linkedin-file">Your LinkedIn profile (optional)</label>
       <span class="hint">Adding it sharpens your score and your hiring signal search, checks that your resume and LinkedIn match, and gets you better tips.</span>
       <input type="file" id="linkedin-file" accept=".pdf,application/pdf">
@@ -201,16 +214,17 @@ footer{padding-block:28px;font-size:.85rem;color:var(--gray-light);border-top:1p
       <textarea id="linkedin-text" placeholder="Paste your profile text" aria-label="Paste your profile text"></textarea>
       <span class="tip" id="linkedin-note" role="status" hidden>We can't read LinkedIn links. Save your profile as a PDF, or skip this step.</span>
       <span class="hint">PDF up to 500 KB, or pasted text up to 30,000 characters.</span>
+      </div>
     </div>
 
     <div class="field">
-      <span class="num">Step 4</span>
+      <span class="num">Step 3</span>
       <label class="name" for="location">Where you want to work</label>
       <input type="text" id="location" placeholder="City and country, or remote" maxlength="80" autocomplete="off">
     </div>
 
     <div class="field">
-      <span class="num">Step 5</span>
+      <span class="num">Step 4</span>
       <label class="name" for="email">Your email</label>
       <input type="email" id="email" placeholder="you@example.com" autocomplete="email" maxlength="254">
       <label class="check"><input type="checkbox" id="consent"><span>Email me job search tips from Brent.</span></label>
@@ -318,7 +332,7 @@ var CONFIG = {
 
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var LIMIT = { pdf: 1048576, docx: 512000, profilePdf: 512000, posting: 20000, profile: 30000 };
+  var LIMIT = { pdf: 1048576, docx: 512000, profilePdf: 512000, posting: 20000, profile: 30000, resume: 40000 };
   var BASE = String(CONFIG.WORKER_URL || "").replace(/\/+$/, "");
   var TYPES = { new_leader: "New leader", funding: "Funding or PE investment", acquisition: "Acquisition", expansion: "Expansion", leader_departure: "Leader departure", ipo: "IPO", contract_win: "Major contract win", hiring: "Hiring announcement" };
   var FIELDS = { title: "Job title", dates: "Dates", employer: "Employer", degree: "Degree" };
@@ -403,6 +417,22 @@ var CONFIG = {
   function checkProfileLink(){ $("linkedin-note").hidden = !profileLink(); }
   ["input", "change", "blur"].forEach(function(ev){ $("linkedin-text").addEventListener(ev, checkProfileLink); });
 
+  // The LinkedIn step stays out of the way until the person asks for it.
+  function openLinkedin(focus){
+    $("linkedin-more").hidden = false;
+    $("linkedin-open").setAttribute("aria-expanded", "true");
+    if(focus){ try{ $("linkedin-text").focus(); }catch(err){} }
+  }
+  $("linkedin-open").addEventListener("click", function(){ openLinkedin(true); count("score-linkedin-opened", "LinkedIn step opened"); });
+
+  // The paste box for the resume shows once the scorer says it takes pasted text.
+  var canPaste = false;
+  if(ready){
+    fetch(BASE + "/").then(function(res){ return res.json(); }).then(function(d){
+      if(d && d.resume_text === true){ canPaste = true; $("resume-paste").hidden = false; }
+    }).catch(function(){});
+  }
+
   $("save").addEventListener("click", function(){ window.print(); });
 
   $("form").addEventListener("submit", function(e){
@@ -411,6 +441,7 @@ var CONFIG = {
     if(!ready) return;
 
     var link = $("posting-url").value.trim(), pasted = $("posting-text").value.trim();
+    var resumeText = canPaste ? $("resume-text").value.trim() : "";
     var resume = $("resume").files[0], liFile = $("linkedin-file").files[0], liText = profileLink() ? "" : $("linkedin-text").value.trim();
     checkProfileLink();
     var where = $("location").value.trim(), email = $("email").value.trim();
@@ -420,10 +451,14 @@ var CONFIG = {
     if(!pasted && !/^https:\/\//i.test(link)) return showError("That link should start with https://. Or paste the posting text.");
     if(pasted && pasted.length < 200) return showError("That posting text is too short. Please paste the whole posting.");
     if(pasted.length > LIMIT.posting) return showError("That posting text is too long. The limit is 20,000 characters.");
-    if(!resume) return showError("Upload your resume as a PDF or Word (.docx) file.");
-    var rk = kind(resume);
-    if(!rk) return showError("Your resume needs to be a PDF or a Word (.docx) file. Older .doc files do not work. Save it as a PDF.");
-    if(resume.size > LIMIT[rk]) return showError(rk === "pdf" ? "That resume PDF is over 1 MB. Save a smaller copy and try again." : "That Word file is over 500 KB. Save it as a PDF and try again.");
+    // A file or pasted text: either one counts. With both, the file is used.
+    var usePasted = !resume && !!resumeText;
+    if(!resume && !resumeText) return showError(canPaste ? "Add your resume: upload a PDF or Word (.docx) file, or paste its text." : "Upload your resume as a PDF or Word (.docx) file.");
+    var rk = usePasted ? "text" : kind(resume);
+    if(usePasted && resumeText.length < 200) return showError("That resume text is too short. Paste your whole resume, or upload the file.");
+    if(usePasted && resumeText.length > LIMIT.resume) return showError("That resume text is too long. The limit is 40,000 characters.");
+    if(!rk) return showError(canPaste ? "Your resume file needs to be a PDF or a Word (.docx) file. Older .doc files do not work. Save it as a PDF, or paste its text." : "Your resume needs to be a PDF or a Word (.docx) file. Older .doc files do not work. Save it as a PDF.");
+    if(!usePasted && resume.size > LIMIT[rk]) return showError(rk === "pdf" ? "That resume PDF is over 1 MB. Save a smaller copy and try again." : "That Word file is over 500 KB. Save it as a PDF and try again.");
     if(liFile && kind(liFile) !== "pdf") return showError("Your LinkedIn profile file needs to be a PDF.");
     if(liFile && liFile.size > LIMIT.profilePdf) return showError("That LinkedIn PDF is over 500 KB. Paste the profile text instead.");
     if(!liFile && liText && liText.length < 200) return showError("That LinkedIn text is too short. Paste your whole profile, or upload the PDF.");
@@ -433,14 +468,15 @@ var CONFIG = {
     if(!token) return showError("Please complete the check that shows you are a person, then try again.");
 
     count("score-started", "Score started");
+    if(usePasted) count("score-resume-pasted", "Resume pasted as text");
     show("working");
     progress();
 
-    Promise.all([base64(resume), liFile ? base64(liFile) : Promise.resolve("")]).then(function(files){
+    Promise.all([usePasted ? Promise.resolve("") : base64(resume), liFile ? base64(liFile) : Promise.resolve("")]).then(function(files){
       sentLinkedin = !!(liFile || liText);
       var meta = {
         posting_url: pasted ? "" : link, posting_text: pasted,
-        resume_type: rk, linkedin_type: liFile ? "pdf" : liText ? "text" : "none", linkedin_text: liFile ? "" : liText,
+        resume_type: rk, resume_text: usePasted ? resumeText : "", linkedin_type: liFile ? "pdf" : liText ? "text" : "none", linkedin_text: liFile ? "" : liText,
         location: where, email: email, consent: $("consent").checked, turnstile: token
       };
       return fetch(BASE + "/score", { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(meta) + "\n" + files[0] + "\n" + files[1] });
