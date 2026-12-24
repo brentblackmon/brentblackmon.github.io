@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agent Rocket for Real Estate</title>
-<meta name="description" content="Agent Rocket for Real Estate: a marketing and prospecting team for one real estate agent, inside Claude. Finds the people about to move to your market and drafts the posts, emails and notes to reach them. $99 once.">
+<meta name="description" content="Agent Rocket for Real Estate: a marketing, prospecting and transaction team for one real estate agent, inside Claude. Every listing, contract, buyer and follow-up on one board. $99 once.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brent Blackmon">
 <meta property="og:title" content="Agent Rocket for Real Estate: a marketing and prospecting team for one agent">
-<meta property="og:description" content="Agent Rocket for Real Estate: a marketing and prospecting team for one real estate agent, inside Claude. Finds the people about to move to your market and drafts the posts, emails and notes to reach them. $99 once.">
+<meta property="og:description" content="Agent Rocket for Real Estate: a marketing, prospecting and transaction team for one real estate agent, inside Claude. Every listing, contract, buyer and follow-up on one board. $99 once.">
 <meta property="og:url" content="https://brentblackmon.github.io/agent-rocket/">
 <meta property="og:image" content="https://brentblackmon.github.io/agent-rocket/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -149,6 +149,13 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
 
 .top .brand,.top a.small{white-space:nowrap}
 @media (max-width:600px){.brand-long,.pay-long{display:none}}
+.board-shot{margin:0;display:grid;gap:12px;min-width:0}
+.board-shot img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 50px -34px rgba(0,0,0,.55)}
+.board-shot figcaption{font-size:.88rem;color:var(--gray-light)}
+.board-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.shots{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+@media (max-width:960px){.shots{grid-template-columns:1fr}.board-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.board-grid{grid-template-columns:1fr}}
 </style>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <script data-goatcounter="https://brentblackmon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -165,7 +172,7 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
   <div>
     <div class="eyebrow"><span class="red">Shift left</span></div>
     <h1 style="margin-top:16px">Find the buyer before they start looking. <span class="red">Then win the business.</span></h1>
-    <p class="lede">Agent Rocket is your AI marketing team inside Claude, on your own computer. Every morning it reads the public signs that someone is about to buy or sell where you work: an employer adding jobs, a posting that pays to relocate people, a builder who needs lots. It turns the ones you pick into finished posts, emails and LinkedIn notes, with every fact sourced and every draft checked for fair housing first. You review everything. You hit send.</p>
+    <p class="lede">Agent Rocket is your AI marketing team inside Claude, on your own computer. Every morning it reads the public signs that someone is about to buy or sell where you work: an employer adding jobs, a posting that pays to relocate people, a builder who needs lots. It turns the ones you pick into finished posts, emails and LinkedIn notes. Then it helps you run what comes next, from the listing paperwork through closing, on one board. Drafts are checked for fair housing before you see them. You review everything. You hit send.</p>
     <div class="buy-row">
       <a class="btn" href="https://blackmon1.gumroad.com/l/agent-rocket?wanted=true" data-buy>Get Agent Rocket, $99</a>
       <p class="price-note"><strong>$99, paid once.</strong> No subscription, no lead fees, no sales call.</p>
@@ -226,7 +233,7 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
     <div class="step"><span class="num">GRADES</span><h3>Hot, Warm or Watch</h3><p>Hot means real demand in the last 90 days and a named person to reach. Warm is real demand with no contact yet. Watch is proposed but not approved. A posting that doesn't actually offer relocation never makes the list.</p></div>
     <div class="step"><span class="num">BUILDS</span><h3>The whole package</h3><p>Paste a listing and get the posts, sphere email, flyer, MLS remarks, ad copy and a list of who buys it. Pick a signal and get the email, LinkedIn note and follow-ups dated 4 and 10 days out, written in your voice.</p></div>
     <div class="step"><span class="num">CHECKS</span><h3>Every draft, before you see it</h3><p>Fair housing wording, your firm name and license line, an opt-out line on every email, no timing promises, and every number matched to its source. Anything it can't confirm is flagged for you.</p></div>
-    <div class="step"><span class="num">TRACKS</span><h3>What to do today</h3><p>Ask "what should I do today" and you get the follow-ups that are due, the posts on your listing plans and the past client dates coming up. Every lead is tracked from first signal to closed, and it counts the conversations you booked each week.</p></div>
+    <div class="step"><span class="num">TRACKS</span><h3>What to do today</h3><p>Ask "what should I do today" or open your board. Listings, contracts, buyers, people and follow-ups are all in one place, with a date on what's next.</p></div>
   </div>
 
   <div class="package" aria-label="What you get">
@@ -236,6 +243,26 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
     <div class="doc"><b>Who buys this</b><span>Builders and employers, by name</span></div>
     <div class="doc"><b>Review cards</b><span>A client's review as an image, with permission</span></div>
     <div class="doc"><b>Market post</b><span>Every number linked to its source</span></div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="board">
+  <div class="section-head">
+    <div class="label">New in 2.0</div>
+    <h2 id="board">Open one page and see what needs you today.</h2>
+    <p class="pain">Most of a deal is remembering what's next. Your board lists what's due, what's late and what's waiting on your okay. Check something off and it saves to your own folder.</p>
+  </div>
+  <div class="shots">
+    <figure class="board-shot"><img src="img/board-today.jpg" width="1920" height="1200" alt="The Today page of the board, with a to-do list, late items marked, and progress on each listing"><figcaption>The Today page. Names and addresses are made up.</figcaption></figure>
+    <figure class="board-shot"><img src="img/board-listing.jpg" width="1920" height="1200" alt="A listing's page on the board, with its checklist and dates"><figcaption>Each listing has its own checklist and dates.</figcaption></figure>
+  </div>
+  <div class="board-grid">
+    <div class="sig"><b>Listing intake</b><span>Share the listing agreement, the deed and the property report. You get the facts, an MLS data sheet and a list of what's missing.</span></div>
+    <div class="sig"><b>What the seller allows</b><span>If the listing agreement doesn't authorize coming soon or open houses, it won't draft them.</span></div>
+    <div class="sig"><b>Contract to close</b><span>Share the signed contract and it lays out the deadlines and the steps. You confirm the dates.</span></div>
+    <div class="sig"><b>Buyers</b><span>A buyer brief, a search, a showing plan, and comps when it's time for an offer.</span></div>
+    <div class="sig"><b>People and referrals</b><span>Who to call, why, and when. Every referral has a next step.</span></div>
+    <div class="sig"><b>Time saved</b><span>Log how long a job took before and how long it takes now. It only counts times you enter.</span></div>
   </div>
 </section>
 
@@ -279,7 +306,7 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
       <div class="rule"><span class="tick">3</span><div><h3>Your firm name on every ad</h3><p>Your firm name and license line go on every post, flyer and email, exactly as your broker approved them.</p></div></div>
       <div class="rule"><span class="tick">4</span><div><h3>No digging into private people</h3><p>It never pulls homeowners from deed, tax or court records. No probate or foreclosure lists, ever.</p></div></div>
       <div class="rule"><span class="tick">5</span><div><h3>Every email can say stop</h3><p>Each email draft carries an opt-out line. It never writes cold calls or texts.</p></div></div>
-      <div class="rule"><span class="tick">6</span><div><h3>You send everything</h3><p>It drafts. It never posts, emails or messages anyone for you, and your files stay in a folder on your computer.</p></div></div>
+      <div class="rule"><span class="tick">6</span><div><h3>You send everything</h3><p>It drafts. It never posts, emails or messages anyone for you, and your files live in a folder on your computer.</p></div></div>
     </div>
   </div>
 </section>
@@ -309,8 +336,8 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
     <h2 id="need">Three things to get started.</h2>
   </div>
   <div class="needs">
-    <div class="need"><h3>A paid Claude plan</h3><p>Claude Pro or Max. Agent Rocket runs on it, and that plan is billed by Anthropic, separately.</p></div>
-    <div class="need"><h3>The Claude desktop app</h3><p>With Cowork turned on. Indeed and ZipRecruiter connectors are optional and help it find relocation postings.</p></div>
+    <div class="need"><h3>A paid Claude plan</h3><p>Claude Pro or Max. Agent Rocket runs on it, and Anthropic bills that plan separately.</p></div>
+    <div class="need"><h3>The Claude desktop app</h3><p>With Cowork turned on, plus Chrome or Edge so your board can save. Indeed and ZipRecruiter connectors are optional and help it find relocation postings.</p></div>
     <div class="need"><h3>Your bio link or a listing</h3><p>Your brokerage bio page, a recent listing or a few past posts. Then you type "Set me up with Agent Rocket."</p></div>
   </div>
 </section>
@@ -325,6 +352,9 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
   <details><summary>Does it make my ads fair housing safe?</summary><p>It screens every draft for the common problems and points you to HUD's guidance when something is flagged. It's a screen, not legal advice. Your managing broker has the final word.</p></details>
   <details><summary>Does it work outside North Carolina?</summary><p>Yes. Setup asks which towns and counties to watch, and the daily scan searches there. It was first built and tested in Wilmington, NC.</p></details>
   <details><summary>Does it look up homeowners?</summary><p>No. It never pulls people from deed, tax or court records, and it never digs up anyone's email or phone. It reaches organizations through named people in public sources, and people only through what they posted themselves.</p></details>
+  <details><summary>What happens to my clients' documents?</summary><p>They stay in your folder. Claude reads the ones you share so it can do the work, under the privacy settings on your own Claude plan. Nothing comes to me. Check with your broker before you share client documents with any AI tool.</p></details>
+  <details><summary>Can it put a listing in the MLS or read my DotLoop?</summary><p>No. It fills in a data sheet you enter in the MLS yourself. For DotLoop, save the documents to your folder and share them from there.</p></details>
+  <details><summary>Will it get my contract deadlines right?</summary><p>It reads them from the contract you share and lists them for you to confirm. You're responsible for checking every date against the signed contract.</p></details>
   <details><summary>Does it work on a Mac?</summary><p>It should run on a Mac in the Claude desktop app, but it hasn't been tested there yet.</p></details>
   <details><summary>Can it guarantee me listings?</summary><p>No, and be wary of anyone who says they can. It gives you better marketing and an earlier read on who's moving.</p></details>
 </section>
@@ -341,8 +371,10 @@ h1,h2,h3,.role,.eyebrow,.label,summary,th,td{text-wrap:balance}
       <li>A full launch package for every listing you paste, with a flyer and square and story images</li>
       <li>Review cards that turn a client's review into a post-ready image</li>
       <li>Relocation, builder and partner outreach to named people, with dated follow-ups</li>
+      <li>One board for listings, contracts, buyers, people and prospecting</li>
+      <li>Listing intake, contract-to-close checklists and weekly seller updates</li>
       <li>A compliance check on every draft before you see it</li>
-      <li>A one-page quickstart. Updates to this version included.</li>
+      <li>A quickstart guide. Updates to this version included.</li>
     </ul>
     <a class="btn" href="https://blackmon1.gumroad.com/l/agent-rocket?wanted=true" data-buy>Get Agent Rocket, $99</a>
     <p class="muted" style="font-size:.9rem">Secure checkout. The download link arrives by email, so you can buy on your phone and set it up on your computer later.</p>
